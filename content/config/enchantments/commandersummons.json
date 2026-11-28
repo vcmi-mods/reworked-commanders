@@ -551,7 +551,7 @@
 							"shootingOff" : {
 								"type" : "SHOTS",
 								"val" : 0,
-								"valueType" : "INDEPENDENT_MIN",
+								"valueType" : "AT_MOST",
 								"limiters" : [
 									[
 										"noneOf",
@@ -585,7 +585,7 @@
 							"movementOff" : {
 								"type" : "STACKS_SPEED",
 								"val" : 0,
-								"valueType" : "INDEPENDENT_MIN",
+								"valueType" : "AT_MOST",
 								"limiters" : [
 									[
 										"noneOf",
@@ -619,7 +619,7 @@
 							"buffsOff" : {
 								"type" : "CASTS",
 								"val" : 0,
-								"valueType" : "INDEPENDENT_MIN",
+								"valueType" : "AT_MOST",
 								"limiters" : [
 									[
 										"noneOf",
@@ -1957,7 +1957,7 @@
 							"speedRevert" : {
 								//							"addInfo" : 0,
 								"type" : "STACKS_SPEED",
-								"valueType" : "INDEPENDENT_MIN",
+								"valueType" : "AT_MOST",
 								"limiters" : [
 									[
 										"noneOf",
@@ -1983,7 +1983,7 @@
 							"castsBlock" : {
 								"type" : "CASTS",
 								"val" : 0,
-								"valueType" : "INDEPENDENT_MIN",
+								"valueType" : "AT_MOST",
 								"limiters" : [
 									[
 										"noneOf",
@@ -2008,7 +2008,7 @@
 							"shotsBlock" : {
 								"type" : "SHOTS",
 								"val" : 0,
-								"valueType" : "INDEPENDENT_MIN",
+								"valueType" : "AT_MOST",
 								"limiters" : [
 									[
 										"noneOf",
@@ -2189,7 +2189,7 @@
 							"castsAmount" : {
 								"type" : "CASTS",
 								"val" : 99,
-								"valueType" : "INDEPENDENT_MAX",
+								"valueType" : "AT_LEAST",
 								"limiters" : [
 									"anyOf",
 									{

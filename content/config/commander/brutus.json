@@ -146,7 +146,7 @@
 				// propagated only so that TIMES_HERO_LEVEL sees the hero; the limiter keeps it on Brute alone
 				"propagator" : "HERO",
 				"updater" : "TIMES_HERO_LEVEL",
-				"valueType" : "INDEPENDENT_MAX",
+				"valueType" : "AT_LEAST",
 				"limiters" : [
 					[
 						"noneOf",

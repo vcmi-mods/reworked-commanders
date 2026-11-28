@@ -49,7 +49,7 @@
 			"castsAmount" : {
 				"type" : "CASTS",
 				"val" : 91,
-				"valueType" : "INDEPENDENT_MIN"
+				"valueType" : "AT_MOST"
 			},
 			"warMachine" : {
 				"type" : "SIEGE_WEAPON"
@@ -121,7 +121,7 @@
 			"castsAmount" : {
 				"type" : "CASTS",
 				"val" : 91,
-				"valueType" : "INDEPENDENT_MIN"
+				"valueType" : "AT_MOST"
 			},
 			"warMachine" : {
 				"type" : "SIEGE_WEAPON"

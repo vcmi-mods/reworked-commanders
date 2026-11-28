@@ -34,7 +34,7 @@
 			"unlimitedShooting" : {
 				"type" : "SHOTS",
 				"val" : 12,
-				"valueType" : "INDEPENDENT_MIN"
+				"valueType" : "AT_MOST"
 			},
 			"freeShooting" : {
 				"type" : "FREE_SHOOTING"
@@ -138,7 +138,7 @@
 			"unlimitedShooting" : {
 				"type" : "SHOTS",
 				"val" : 12,
-				"valueType" : "INDEPENDENT_MIN"
+				"valueType" : "AT_MOST"
 			},
 			"freeShooting" : {
 				"type" : "FREE_SHOOTING"

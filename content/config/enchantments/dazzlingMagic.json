@@ -134,7 +134,7 @@
 								"type" : "ADDITIONAL_ATTACK",
 								"propagator" : "BATTLE_WIDE",
 								"val" : -1,
-								"valueType" : "INDEPENDENT_MIN",
+								"valueType" : "AT_MOST",
 								"limiters" : [
 									{
 										"type" : "HAS_ANOTHER_BONUS_LIMITER",
@@ -153,7 +153,7 @@
 								"propagator" : "BATTLE_WIDE",
 								"subtype" : "creatureDamageMin",
 								"val" : 0,
-								"valueType" : "INDEPENDENT_MIN",
+								"valueType" : "AT_MOST",
 								"limiters" : [
 									{
 										"type" : "HAS_ANOTHER_BONUS_LIMITER",
@@ -172,7 +172,7 @@
 								"propagator" : "BATTLE_WIDE",
 								"subtype" : "creatureDamageMax",
 								"val" : 0,
-								"valueType" : "INDEPENDENT_MIN",
+								"valueType" : "AT_MOST",
 								"limiters" : [
 									{
 										"type" : "HAS_ANOTHER_BONUS_LIMITER",

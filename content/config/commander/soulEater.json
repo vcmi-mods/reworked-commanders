@@ -282,7 +282,7 @@
 				"type" : "CREATURE_SPELL_POWER",
 				"val" : 100,
 				//"updater" : "TIMES_HERO_LEVEL",
-				"valueType" : "INDEPENDENT_MAX",
+				"valueType" : "AT_LEAST",
 				"limiters" : [
 					[
 						"noneOf",

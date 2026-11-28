@@ -133,7 +133,7 @@
 				"type" : "CREATURE_SPELL_POWER",
 				"val" : 100,
 				"propagator" : "HERO",
-				"valueType" : "INDEPENDENT_MAX",
+				"valueType" : "AT_LEAST",
 				"limiters" : [
 					"noneOf",
 					{

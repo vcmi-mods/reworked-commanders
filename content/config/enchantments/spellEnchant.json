@@ -348,7 +348,7 @@
 							"primaryBless" : {
 								"val" : 0,
 								"type" : "ALWAYS_MAXIMUM_DAMAGE",
-								"valueType" : "INDEPENDENT_MAX",
+								"valueType" : "AT_LEAST",
 								"duration" : "N_TURNS"
 							},
 							"shieldMelee" : {
@@ -433,7 +433,7 @@
 								//								"addInfo" : 1, //absolute
 								"val" : 3,
 								"type" : "LEVEL_SPELL_IMMUNITY",
-								"valueType" : "INDEPENDENT_MAX",
+								"valueType" : "AT_LEAST",
 								"duration" : "N_TURNS"
 							},
 							"primarySkin" : {
