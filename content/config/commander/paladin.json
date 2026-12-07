@@ -129,7 +129,7 @@
 			},
 
 			"bannerOfLight3" : {
-				"type" : "COMBAT_EVENT_TRIGGER",
+				"type" : "BATTLE_EVENT_TRIGGER",
 				"subtype" : "enchanted",
 				"addInfo" : {
 					"spell" : "bannerOfLight"
@@ -201,7 +201,7 @@
 
 			//przyzwanie doswiadczenia
 			"soulExtractorGuards" : {
-				"type" : "COMBAT_EVENT_TRIGGER",
+				"type" : "BATTLE_EVENT_TRIGGER",
 				"subtype" : "summonGuardians",
 				"addInfo" : {
 					"creature" : "creature.expSoul1"
@@ -217,7 +217,7 @@
 			},
 
 			"lightningChain" : {
-				"type" : "COMBAT_EVENT_TRIGGER",
+				"type" : "BATTLE_EVENT_TRIGGER",
 				"subtype" : "enchanted",
 				"addInfo" : {
 					"spell" : "lightningSpearEnchant"

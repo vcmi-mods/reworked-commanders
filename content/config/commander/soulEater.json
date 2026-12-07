@@ -218,7 +218,7 @@
 
 			//zeby zatrzymac wiezyczki/katapulte przed przyzwaniem duszka
 			"stopSiegeMachines" : {
-				"type" : "COMBAT_EVENT_TRIGGER",
+				"type" : "BATTLE_EVENT_TRIGGER",
 				"subtype" : "enchanted",
 				"addInfo" : {
 					"spell" : "siegeLimiter1"
@@ -252,7 +252,7 @@
 
 			//zeby machina zostala przyzwana na samym poczatku walki - i, WAZNE, zeby bonus utrzymal sie do nastepnej tury, dlatego potrzebny jest inny limiter
 			"firstTurnSummon" : {
-				"type" : "COMBAT_EVENT_TRIGGER",
+				"type" : "BATTLE_EVENT_TRIGGER",
 				"subtype" : "enchanted",
 				"addInfo" : {
 					"spell" : "soulPriority"

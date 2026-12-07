@@ -519,7 +519,7 @@
 
 							"speedRevert" : {
 								//						"addInfo" : 0,
-								"type" : "COMBAT_EVENT_TRIGGER",
+								"type" : "BATTLE_EVENT_TRIGGER",
 								"val" : 1,
 								"subtype" : "enchanted",
 								"addInfo" : {
@@ -832,7 +832,7 @@
 							},
 
 							"timeRevert" : {
-								"type" : "COMBAT_EVENT_TRIGGER",
+								"type" : "BATTLE_EVENT_TRIGGER",
 								"val" : 1,
 								"subtype" : "enchanted",
 								"addInfo" : {
@@ -1026,7 +1026,7 @@
 							},
 
 							"speedRevert" : {
-								"type" : "COMBAT_EVENT_TRIGGER",
+								"type" : "BATTLE_EVENT_TRIGGER",
 								"val" : 1,
 								"subtype" : "enchanted",
 								"addInfo" : {
@@ -1193,7 +1193,7 @@
 							},
 
 							"-2morale" : {
-								"type" : "COMBAT_EVENT_TRIGGER",
+								"type" : "BATTLE_EVENT_TRIGGER",
 								"subtype" : "enchanted",
 								"addInfo" : {
 									"spell" : "bannerOfDeath"
@@ -1784,7 +1784,7 @@
 							},
 
 							"speedRevert" : {
-								"type" : "COMBAT_EVENT_TRIGGER",
+								"type" : "BATTLE_EVENT_TRIGGER",
 								"val" : 1,
 								"subtype" : "enchanted",
 								"addInfo" : {
