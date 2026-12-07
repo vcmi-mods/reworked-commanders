@@ -28,7 +28,7 @@
 		},
 		"abilities" : {
 			"ephemeral" : {
-				"type" : "COMBAT_EVENT_TRIGGER",
+				"type" : "BATTLE_EVENT_TRIGGER",
 				"subtype" : "enchanted",
 				"addInfo" : {
 					"spell" : "ephemeralExtract"
@@ -51,7 +51,7 @@
 			},
 
 			"lycanthroper" : {
-				"type" : "COMBAT_EVENT_TRIGGER",
+				"type" : "BATTLE_EVENT_TRIGGER",
 				"subtype" : "transmutation",
 				"addInfo" : {
 					"transmuteBy" : "count",
@@ -232,7 +232,7 @@
 		},
 		"abilities" : {
 			"ephemeral" : {
-				"type" : "COMBAT_EVENT_TRIGGER",
+				"type" : "BATTLE_EVENT_TRIGGER",
 				"subtype" : "enchanted",
 				"addInfo" : {
 					"spell" : "ephemeralExtract"
@@ -246,7 +246,7 @@
 
 			//zeby zatrzymac wiezyczki/katapulte przed przyzwaniem duszka
 			"stopSiegeMachines" : {
-				"type" : "COMBAT_EVENT_TRIGGER",
+				"type" : "BATTLE_EVENT_TRIGGER",
 				"subtype" : "enchanted",
 				"addInfo" : {
 					"spell" : "siegeLimiter1"

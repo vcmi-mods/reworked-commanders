@@ -105,7 +105,7 @@
 		},
 		"abilities" : {
 			"grantsFortune" : {
-				"type" : "COMBAT_EVENT_TRIGGER",
+				"type" : "BATTLE_EVENT_TRIGGER",
 				"val" : 3,
 				"subtype" : "enchanted",
 				"addInfo" : {

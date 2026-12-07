@@ -151,7 +151,7 @@
 		{
 			"ability" : [
 				{
-					"type" : "COMBAT_EVENT_TRIGGER",
+					"type" : "BATTLE_EVENT_TRIGGER",
 					"subtype" : "enchanted",
 					"addInfo" : {
 						"spell" : "reworked-commanders:attackEnchant"
@@ -169,7 +169,7 @@
 		{
 			"ability" : [
 				{
-					"type" : "COMBAT_EVENT_TRIGGER",
+					"type" : "BATTLE_EVENT_TRIGGER",
 					"subtype" : "enchanted",
 					"addInfo" : {
 						"spell" : "reworked-commanders:preemptiveEnchant"
@@ -200,7 +200,7 @@
 		{
 			"ability" : [
 				{
-					"type" : "COMBAT_EVENT_TRIGGER",
+					"type" : "BATTLE_EVENT_TRIGGER",
 					"subtype" : "enchanted",
 					"addInfo" : {
 						"spell" : "reworked-commanders:abilityEnchant"
@@ -236,7 +236,7 @@
 		{
 			"ability" : [
 				{
-					"type" : "COMBAT_EVENT_TRIGGER",
+					"type" : "BATTLE_EVENT_TRIGGER",
 					"subtype" : "fireShield",
 					"val" : 30
 				}
@@ -278,7 +278,7 @@
 		{
 			"ability" : [
 				{
-					"type" : "COMBAT_EVENT_TRIGGER",
+					"type" : "BATTLE_EVENT_TRIGGER",
 					"subtype" : "deathStare",
 					"addInfo" : {
 						"situation" : "commander"
@@ -296,7 +296,7 @@
 		{
 			"ability" : [
 				{
-					"type" : "COMBAT_EVENT_TRIGGER",
+					"type" : "BATTLE_EVENT_TRIGGER",
 					"subtype" : "enchanted",
 					"addInfo" : {
 						"spell" : "reworked-commanders:shootingEnchant"
@@ -331,7 +331,7 @@
 		{
 			"ability" : [
 				{
-					"type" : "COMBAT_EVENT_TRIGGER",
+					"type" : "BATTLE_EVENT_TRIGGER",
 					"subtype" : "enchanted",
 					"addInfo" : {
 						"spell" : "reworked-commanders:speedEnchant"
@@ -349,7 +349,7 @@
 		{
 			"ability" : [
 				{
-					"type" : "COMBAT_EVENT_TRIGGER",
+					"type" : "BATTLE_EVENT_TRIGGER",
 					"subtype" : "enchanted",
 					"addInfo" : {
 						"spell" : "reworked-commanders:spellEnchant"
