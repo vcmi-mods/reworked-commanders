@@ -1339,7 +1339,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Banner of Death}\r\n\r\nSun Seeker's quest is more inspiring.",
+				"description" : "{Banner of Light}\r\n\r\nSun Seeker inspires allied troops with heightened morale.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -2289,11 +2289,11 @@
 								"subtype" : "spellpower",
 								"updater" : {
 									"type" : "GROWS_WITH_LEVEL",
-									"valPer20" : 5,
-									"stepSize" : 1
+									"valPer20" : 20,
+									"stepSize" : 4
 								},
 								"propagator" : "HERO",
-								"duration" : "COMMANDER_KILLED"
+								"duration" : "ONE_BATTLE"
 							}
 						}
 					}

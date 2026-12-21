@@ -19,9 +19,9 @@
 		},
 		"fightValue" : 5272,
 		"graphics" : {
-			"animation" : "battle/commander/astralSpirit.def",
+			"animation" : "battle/commander/astralSpirit.DEF",
 			"iconSmall" : "iconsSmall/astralSpiritS.bmp",
-			"iconLarge" : "iconsBig/astralSpiritB.bmp",
+			"iconLarge" : "iconsBig/astralSpiritB.png",
 			"timeBetweenFidgets" : 1,
 			"animationTime" : {
 				"walk" : 1.0,
@@ -70,7 +70,7 @@
 		"growth" : 1,
 		"hitPoints" : 50,
 		"speed" : 5,
-		"shots" : 1,
+		"shots" : 2,
 		"sound" : {
 			"attack" : "ATSPATTK.wav",
 			"defend" : "ATSPDFND.wav",
@@ -80,6 +80,7 @@
 			"wince" : "ATSPWNCE.wav"
 		},
 		"abilities" : {
+			"rcManualProgression" : {"type": "RC_MANUAL_PROGRESSION"},
 			"noDefaultAbilityEnchant" : {
 				"type" : "NO_DEFAULT_ABILITY_ENCHANT"
 			},
@@ -98,18 +99,11 @@
 			"halved shots" : {
 				"type" : "SHOTS",
 				"val" : -50,
-				"valueType" : "PERCENT_TO_ALL",
-				"limiters" : [
-					"noneOf",
-					{
-						"type" : "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType" : "SHOOTING_ENCHANT"
-					}
-				]
+				"valueType" : "PERCENT_TO_BASE"
 			},
 
 			"pacifistArrowWeak" : {
-				"type" : "SPELL_BEFORE_ATTACK",
+				"type" : "SPELL_AFTER_ATTACK",
 				"val" : 50,
 				"subtype" : "astralSerenity2",
 				"addInfo" : [
@@ -126,7 +120,7 @@
 			},
 
 			"pacifistArrowStrong" : {
-				"type" : "SPELL_BEFORE_ATTACK",
+				"type" : "SPELL_AFTER_ATTACK",
 				"val" : 50,
 				"subtype" : "astralSerenity2",
 				"addInfo" : [
@@ -141,6 +135,16 @@
 					}
 				]
 			},
+			"pacifistArrowAfterKill" : {
+				"type" : "BATTLE_EVENT_TRIGGER",
+				"subtype" : "rcPacifistAfterKill",
+				"val" : 50,
+				"limiters" : {
+					"type" : "HAS_ANOTHER_BONUS_LIMITER",
+					"bonusType" : "SHOOTING_ENCHANT"
+				}
+			},
+
 			"pacifistTouch50" : {
 				"type" : "SPELL_AFTER_ATTACK",
 				"val" : 50,
@@ -196,7 +200,7 @@
 			"canCast" : {
 				"type" : "SPELLCASTER",
 				"subtype" : "counterstrike",
-				"val" : 3,
+				"val" : 2,
 				"limiters" : [
 					"noneOf",
 					{
@@ -208,7 +212,7 @@
 			"canCast+" : {
 				"type" : "SPELLCASTER",
 				"subtype" : "astralAgility",
-				"val" : 3,
+				"val" : 2,
 				"limiters" : [
 					"allOf",
 					{

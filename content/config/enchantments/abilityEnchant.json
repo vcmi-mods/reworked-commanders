@@ -21,7 +21,7 @@
 		"sounds" : {},
 		"levels" : {
 			"base" : {
-				"description" : "{Ability Enchantment}\r\n\r\nCommander's unique ability is upgraded (default is unlimited retaliation).",
+				"description" : "{Ability Enchantment}\r\n\r\nCommander's unique ability is upgraded. The default effect is unlimited retaliations and ranged retaliation.",
 				"cost" : 0,
 				"power" : 1,
 				//"aiValue": 0,

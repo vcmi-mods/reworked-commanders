@@ -52,7 +52,7 @@
 
 			"lycanthroper" : {
 				"type" : "BATTLE_EVENT_TRIGGER",
-				"subtype" : "transmutation",
+				"subtype" : "rcLycanTransmutation",
 				"addInfo" : {
 					"transmuteBy" : "count",
 					"creature" : "lycanthrope"
@@ -60,17 +60,6 @@
 				"val" : 100
 			},
 
-			// level 7 creatures are immune to lycanthropy; the transmutation script already spares commanders
-			"lycanthropyImmunity" : {
-				"type" : "TRANSMUTATION_IMMUNITY",
-				"propagator" : "BATTLE_WIDE",
-				"limiters" : [
-					{
-						"type" : "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType" : "KING"
-					}
-				]
-			},
 
 			"attackOff" : {
 				"type" : "ADDITIONAL_ATTACK",
@@ -285,9 +274,9 @@
 			},
 
 			"razzleDazzleThem" : {
-				"type" : "SPELL_AFTER_ATTACK",
+				"type" : "BATTLE_EVENT_TRIGGER",
 				"val" : 100,
-				"subtype" : "dazzleTarget"
+				"subtype" : "rcSunRayDazzle"
 			},
 
 			"spellcastAmount" : {
@@ -303,19 +292,8 @@
 				]
 			},
 
-			//get dunked on lol
-			"only3RaysMove" : {
-				"type" : "SPELL_AFTER_ATTACK",
-				"val" : 100,
-				"subtype" : "expStop"
-			},
-			//timestop
-			"soulExtractor2" : {
-				"type" : "ENCHANTER",
-				"subtype" : "summonExperience",
-				"val" : 0,
-				"addInfo" : 1
-			},
+			// Old three-ray limiter removed: summons are now capped at battle start.
+			// Each ray acts independently once summoned.
 
 			"noCounter" : {
 				"type" : "BLOCKS_RETALIATION"

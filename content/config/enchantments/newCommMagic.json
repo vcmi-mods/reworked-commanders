@@ -30,7 +30,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Imp Breeding}\r\n\r\nMore imps.",
+				"description" : "{Imp Breeding}\r\n\r\nCreates a temporary clone of one friendly Imp or Familiar stack.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -66,7 +66,7 @@
 	"gogBreeding" : {
 		"type" : "ability",
 		"targetType" : "CREATURE",
-		"name" : "Imp Breeding",
+		"name" : "Gog Breeding",
 		"school" : {
 			"air" : false,
 			"earth" : false,
@@ -94,7 +94,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Gog Breeding}\r\n\r\nMore imps or gogs.",
+				"description" : "{Gog Breeding}\r\n\r\nCreates a temporary clone of one friendly Imp, Familiar, Gog, or Magog stack.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -104,7 +104,7 @@
 				},
 				"battleEffects" : {
 					"clone" : {
-						"maxTier" : 1,
+						"maxTier" : 2,
 						"type" : "core:clone"
 					}
 				}
@@ -145,7 +145,7 @@
 		"gainChance" : {},
 		"counters" : {},
 		"graphics" : {
-			"iconEffect" : "spells/serenityIcon2.bmp"
+			"iconEffect" : "spells/serenityIcon2.png"
 		},
 		"animation" : {
 			"affect" : [
@@ -201,7 +201,10 @@
 			"allOf" : {},
 			"noneOf" : {
 				"bonus.SIEGE_WEAPON" : "absolute",
-				"bonus.MIND_IMMUNITY" : "absolute"
+				"bonus.MIND_IMMUNITY" : "absolute",
+				"bonus.UNDEAD" : "absolute",
+				"bonus.NON_LIVING" : "absolute",
+				"bonus.MECHANICAL" : "absolute"
 			},
 			"anyOf" : {}
 		},
@@ -226,7 +229,7 @@
 		"gainChance" : {},
 		"counters" : {},
 		"graphics" : {
-			"iconEffect" : "spells/serenityIcon2.bmp"
+			"iconEffect" : "spells/serenityIcon2.png"
 		},
 		"animation" : {
 			"affect" : [
@@ -282,7 +285,10 @@
 			"allOf" : {},
 			"noneOf" : {
 				"bonus.SIEGE_WEAPON" : "absolute",
-				"bonus.MIND_IMMUNITY" : "absolute"
+				"bonus.MIND_IMMUNITY" : "absolute",
+				"bonus.UNDEAD" : "absolute",
+				"bonus.NON_LIVING" : "absolute",
+				"bonus.MECHANICAL" : "absolute"
 			},
 			"anyOf" : {}
 		},
@@ -335,7 +341,7 @@
 						"bonus" : {
 							"attacksNearestCreature" : {
 								"type" : "ATTACKS_NEAREST_CREATURE",
-								"duration" : "STACK_GETS_TURN"
+								"duration" : "UNTIL_OWN_ATTACK"
 							}
 						}
 					}
@@ -352,7 +358,10 @@
 			"allOf" : {},
 			"noneOf" : {
 				"bonus.SIEGE_WEAPON" : "absolute",
-				"bonus.MIND_IMMUNITY" : "absolute"
+				"bonus.MIND_IMMUNITY" : "absolute",
+				"bonus.UNDEAD" : "absolute",
+				"bonus.NON_LIVING" : "absolute",
+				"bonus.MECHANICAL" : "absolute"
 			},
 			"anyOf" : {}
 		},

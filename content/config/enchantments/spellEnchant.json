@@ -105,7 +105,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Elemental Agility}\r\n\r\nTwo countrattacks and additional attack.",
+				"description" : "{Elemental Agility}\r\n\r\nGrants the chosen allied stack two additional retaliations and one additional attack.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -134,7 +134,7 @@
 			"none" : {},
 			"basic" : {},
 			"advanced" : {
-				"range" : "X"
+				"range" : "0"
 			},
 			"expert" : {}
 		},
@@ -152,7 +152,7 @@
 	"battleForged" : {
 		"type" : "ability",
 		"targetType" : "CREATURE",
-		"name" : "Battle Forged",
+		"name" : "Battleforged",
 		"school" : {
 			"air" : false,
 			"earth" : false,
@@ -179,7 +179,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Battle Forged}\r\n\r\nHigher attack and regeneration.",
+				"description" : "{Battleforged}\r\n\r\nGrants +6 Attack for melee attacks and 10% Life Drain to one allied stack. Life Drain heals from damage dealt to living enemies.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -211,7 +211,7 @@
 			"none" : {},
 			"basic" : {},
 			"advanced" : {
-				"range" : "X"
+				"range" : "0"
 			},
 			"expert" : {}
 		},
@@ -257,7 +257,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Spiritual Wind}\r\n\r\nHigher speed and morale.",
+				"description" : "{Spiritual Wind}\r\n\r\nGrants one allied stack +5 Speed and +2 Morale.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -288,7 +288,7 @@
 			"basic" : {},
 			"advanced" : {},
 			"expert" : {
-				"range" : "X"
+				"range" : "0"
 			}
 		},
 		"targetCondition" : {
@@ -333,7 +333,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Nature's Embrace}\r\n\r\nMaximum damage and protection from melee and ranged attacks.",
+				"description" : "{Nature's Embrace}\r\n\r\nGrants the effects of Advanced Bless (maximum damage +1) and reduces ranged attack damage taken by 30% for one allied stack.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -346,18 +346,17 @@
 						"type" : "core:timed",
 						"bonus" : {
 							"primaryBless" : {
-								"val" : 0,
+								"val" : 1,
 								"type" : "ALWAYS_MAXIMUM_DAMAGE",
 								"valueType" : "AT_LEAST",
 								"duration" : "N_TURNS"
 							},
-							"shieldMelee" : {
+							"shieldRanged" : {
 								"val" : 30,
 								"type" : "GENERAL_DAMAGE_REDUCTION",
-								"subtype" : "damageTypeMelee",
+								"subtype" : "damageTypeRanged",
 								"duration" : "N_TURNS"
 							}
-							//"shieldRanged" : {"val" : 50,"type" : "GENERAL_DAMAGE_REDUCTION","subtype" : "damageTypeRanged","duration" : "N_TURNS"}
 						}
 					}
 				}
@@ -366,7 +365,7 @@
 			"basic" : {},
 			"advanced" : {},
 			"expert" : {
-				"range" : "X"
+				"range" : "0"
 			}
 		},
 		"targetCondition" : {
@@ -410,7 +409,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Dragon Skin}\r\n\r\nIncreases the selected unit's defense strength and protects it from level 1-3 spells.",
+				"description" : "{Dragon Skin}\r\n\r\nGrants one allied stack +6 Defense and immunity to level 1-3 spells.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -419,13 +418,6 @@
 					"smart" : true
 				},
 				"battleEffects" : {
-					"dispel" : {
-						"type" : "core:dispel",
-						"optional" : true,
-						"dispelNegative" : true,
-						"dispelNeutral" : true,
-						"dispelPositive" : false
-					},
 					"otherEffects" : {
 						"type" : "core:timed",
 						"bonus" : {
@@ -450,7 +442,7 @@
 			"basic" : {},
 			"advanced" : {},
 			"expert" : {
-				"range" : "X"
+				"range" : "0"
 			}
 		},
 		"targetCondition" : {
@@ -479,7 +471,7 @@
 		"gainChance" : {},
 		"counters" : {},
 		"graphics" : {
-			"iconEffect" : "spells/godsaimIcon.bmp"
+			"iconEffect" : "spells/godsaimIcon.png"
 		},
 		"animation" : {
 			"affect" : [
@@ -491,7 +483,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Huntress' Aim}\r\n\r\nMaximum damage and protection.",
+				"description" : "{Huntress' Aim}\r\n\r\nGrants +6 Attack for ranged attacks and +3 Luck to the selected allied stack.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -523,7 +515,7 @@
 			"basic" : {},
 			"advanced" : {},
 			"expert" : {
-				"range" : "X"
+				"range" : "0"
 			}
 		},
 		"targetCondition" : {
@@ -571,7 +563,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Prayer}\r\n\r\nBestows a bonus to the attack strength, defense strength and speed of the selected unit.",
+				"description" : "{Prayer}\r\n\r\nGrants +2 Attack, +2 Defense, and +2 Speed to one allied stack. Cannot target Undead.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -609,7 +601,7 @@
 			"basic" : {},
 			"advanced" : {},
 			"expert" : {
-				"range" : "X"
+				"range" : "0"
 			}
 		},
 		"targetCondition" : {
@@ -657,7 +649,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Saint's Prayer}\r\n\r\nSaintly damage and protection.",
+				"description" : "{Saint's Prayer}\r\n\r\nGrants +2 Attack, +2 Defense, +2 Speed, and regenerates 15 HP per turn for the selected allied stack. Cannot target Undead.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -700,7 +692,7 @@
 			"basic" : {},
 			"advanced" : {},
 			"expert" : {
-				"range" : "X"
+				"range" : "0"
 			}
 		},
 		"targetCondition" : {
@@ -733,7 +725,7 @@
 			"weakness" : true
 		},
 		"graphics" : {
-			"iconEffect" : "spells/plagueshieldIcon.bmp"
+			"iconEffect" : "spells/plagueshieldIcon.png"
 		},
 		"animation" : {
 			"affect" : [
@@ -745,7 +737,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Undead Brand}\r\n\r\nThou who art undead, art chosen.",
+				"description" : "{Undead Brand}\r\n\r\nGrants one allied stack a 25% Fire Shield. If the target is Undead, also restores up to 60 HP permanently and regenerates 15 HP each turn.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -755,10 +747,11 @@
 				},
 				"battleEffects" : {
 					"healEffects" : {
-						"type" : "core:heal",
+						"type" : "reworked-commanders:rcUndeadHeal",
 						"healLevel" : "resurrect",
 						"healPower" : "permanent",
-						"minFullUnits" : 1,
+						"minFullUnits" : 0,
+						"healAmount" : 60,
 						"optional" : true
 					},
 					"otherEffects" : {

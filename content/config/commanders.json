@@ -4,26 +4,45 @@
 		"gold" : 0
 	},
 	//Commander receives these bonuses on level-up
+	// The nine original Reworked Commanders share 50 HP and 8-16 damage.
+	// Express their +20 HP and +2/+4 damage level gains as +40% HP
+	// and +25% damage of those base values. Their skill percentages then
+	// ADD to these gains instead of scaling them (manual Part VI).
+	// Other mods' Commanders keep the legacy flat level-up grants.
 	"bonusPerLevel" : [
 		{
-			"type" : "CREATURE_DAMAGE",
-			"val" : 2,
-			"subtype" : "creatureDamageMin"
-		}, //+2 minimum damage
+			"type" : "STACK_HEALTH", "val" : 40,
+			"valueType" : "PERCENT_TO_ALL",
+			"limiters" : ["allOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+		},
 		{
-			"type" : "CREATURE_DAMAGE",
-			"val" : 4,
-			"subtype" : "creatureDamageMax"
-		}, //+4 maximum damage
+			"type" : "CREATURE_DAMAGE", "subtype" : "creatureDamageBoth", "val" : 25,
+			"valueType" : "PERCENT_TO_ALL",
+			"limiters" : ["allOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+		},
 		{
-			"type" : "STACK_HEALTH",
-			"val" : 20
-		}, //+20 hp
+			"type" : "STACK_HEALTH", "val" : 20,
+			"limiters" : ["noneOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+		},
 		{
-			"type" : "SHOTS",
-			"val" : 1
-		} //+1 shot
+			"type" : "CREATURE_DAMAGE", "subtype" : "creatureDamageMin", "val" : 2,
+			"limiters" : ["noneOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+		},
+		{
+			"type" : "CREATURE_DAMAGE", "subtype" : "creatureDamageMax", "val" : 4,
+			"limiters" : ["noneOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+		},
+		{
+			"type" : "SHOTS", "val" : 1,
+			"valueType" : "BASE_NUMBER",
+			"limiters" : ["allOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+		},
+		{
+			"type" : "SHOTS", "val" : 1,
+			"limiters" : ["noneOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+		}
 	],
+
 	//Value of bonuses given by each skill level
 	"skillLevels" : [
 		{
@@ -50,7 +69,7 @@
 			"name" : "HEALTH",
 			"levels" : [
 				25,
-				60,
+				50,
 				100,
 				150,
 				250
@@ -128,7 +147,7 @@
 			"ability" : [
 				{
 					"type" : "FEARFUL",
-					"val" : 10,
+					"val" : 50,
 					"propagator" : "BATTLE_WIDE",
 					"propagationUpdater" : "BONUS_OWNER_UPDATER",
 					"description" : "PLACEHOLDER",
@@ -168,6 +187,11 @@
 		//attack + speed
 		{
 			"ability" : [
+                // Preserve the original shooting unlock for commanders from other mods.
+                {
+                    "type" : "SHOOTER",
+                    "limiters" : ["noneOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+                },
 				{
 					"type" : "BATTLE_EVENT_TRIGGER",
 					"subtype" : "enchanted",
@@ -210,6 +234,13 @@
 				{
 					"type" : "ABILITY_ENCHANT",
 					"propagator" : "HERO"
+				},
+				// Local marker is intentionally a different valueType to avoid
+				// accumulateBonus merging it with the HERO-propagated marker.
+				{
+					"type" : "ABILITY_ENCHANT",
+					"val" : 1,
+					"valueType" : "BASE_NUMBER"
 				}
 			],
 			"skills" : [
@@ -238,12 +269,12 @@
 				{
 					"type" : "BATTLE_EVENT_TRIGGER",
 					"subtype" : "fireShield",
-					"val" : 30
+					"val" : 20
 				}
 			],
 			"skills" : [
 				1,
-				4
+				5
 			]
 		},
 
@@ -279,7 +310,7 @@
 			"ability" : [
 				{
 					"type" : "BATTLE_EVENT_TRIGGER",
-					"subtype" : "deathStare",
+					"subtype" : "rcCommanderDeathStare",
 					"addInfo" : {
 						"situation" : "commander"
 					},
@@ -305,6 +336,17 @@
 				},
 				{
 					"type" : "SHOOTING_ENCHANT"
+				},
+				// First apply half shots (PERCENT_TO_BASE); then double only for this mod's commanders.
+				// This avoids the 13-versus-12 rounds error on even commander levels.
+				{
+					"type" : "SHOTS",
+					"val" : 100,
+					"valueType" : "PERCENT_TO_ALL",
+					"limiters" : {
+						"type" : "HAS_ANOTHER_BONUS_LIMITER",
+						"bonusType" : "RC_MANUAL_PROGRESSION"
+					}
 				}
 			],
 			"skills" : [

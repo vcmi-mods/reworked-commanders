@@ -19,9 +19,9 @@
 		},
 		"fightValue" : 5272,
 		"graphics" : {
-			"animation" : "battle/commander/Succub.def",
+			"animation" : "battle/commander/Succub.DEF",
 			"iconSmall" : "iconsSmall/SuccubS.bmp",
-			"iconLarge" : "iconsBig/SuccubB.bmp",
+			"iconLarge" : "iconsBig/SuccubB.jpg",
 			"timeBetweenFidgets" : 1,
 			"animationTime" : {
 				"walk" : 1.0,
@@ -59,7 +59,7 @@
 		"growth" : 1,
 		"hitPoints" : 50,
 		"speed" : 5,
-		"shots" : 0,
+		"shots" : 2,
 		"sound" : {
 			"attack" : "SUCBATTK.wav",
 			"defend" : "SUCBDFND.wav",
@@ -69,6 +69,7 @@
 			"wince" : "SUCBWNCE.wav"
 		},
 		"abilities" : {
+			"rcManualProgression" : {"type": "RC_MANUAL_PROGRESSION"},
 			"noDefaultAbilityEnchant" : {
 				"type" : "NO_DEFAULT_ABILITY_ENCHANT"
 			},
@@ -84,14 +85,7 @@
 			"halved shots" : {
 				"type" : "SHOTS",
 				"val" : -50,
-				"valueType" : "PERCENT_TO_ALL",
-				"limiters" : [
-					"noneOf",
-					{
-						"type" : "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType" : "SHOOTING_ENCHANT"
-					}
-				]
+				"valueType" : "PERCENT_TO_BASE"
 			},
 
 			"troubleArrow100" : {

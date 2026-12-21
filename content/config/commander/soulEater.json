@@ -59,7 +59,7 @@
 		"growth" : 1,
 		"hitPoints" : 50,
 		"speed" : 5,
-		"shots" : 0,
+		"shots" : 2,
 		"sound" : {
 			"attack" : "DARWATTK.wav",
 			"defend" : "DARWDFND.wav",
@@ -69,6 +69,7 @@
 			"wince" : "DARWWNCE.wav"
 		},
 		"abilities" : {
+			"rcManualProgression" : {"type": "RC_MANUAL_PROGRESSION"},
 			"noDefaultAbilityEnchant" : {
 				"type" : "NO_DEFAULT_ABILITY_ENCHANT"
 			},
@@ -84,21 +85,15 @@
 			"halved shots" : {
 				"type" : "SHOTS",
 				"val" : -50,
-				"valueType" : "PERCENT_TO_ALL",
-				"limiters" : [
-					"noneOf",
-					{
-						"type" : "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType" : "SHOOTING_ENCHANT"
-					}
-				]
+				"valueType" : "PERCENT_TO_BASE"
 			},
 
 			"necromanter" : {
 				"targetSourceType" : "SECONDARY_SKILL",
 				"type" : "UNDEAD_RAISE_PERCENTAGE",
 				"val" : 2,
-				"valueType" : "PERCENT_TO_BASE",
+				"valueType" : "PERCENT_TO_TARGET_TYPE",
+				"targetSourceID" : "core:necromancy",
 				"updater" : "TIMES_HERO_LEVEL"
 			},
 
@@ -138,15 +133,6 @@
 				"val" : 100
 			},
 
-			"timeskipSelfStop" : {
-				"type" : "MORE_DAMAGE_FROM_SPELL",
-				"val" : 100,
-				"subtype" : "machinePriority",
-				"limiters" : {
-					"type" : "HAS_ANOTHER_BONUS_LIMITER",
-					"bonusType" : "ABILITY_ENCHANT"
-				}
-			},
 			"magicResistance" : {
 				"type" : "SPELL_DAMAGE_REDUCTION",
 				"subtype" : "any",
@@ -178,7 +164,7 @@
 			"canCast+" : {
 				"type" : "SPELLCASTER",
 				"subtype" : "undeadRestoration",
-				"val" : 3,
+				"val" : 2,
 				"limiters" : [
 					"allOf",
 					{
@@ -190,115 +176,21 @@
 			"undead" : {
 				"type" : "UNDEAD"
 			},
-
-			//przyzwanie dusz do odblokowaniu perka
-			"soulExtractor2" : {
-				"type" : "ENCHANTER",
-				"subtype" : "summonNecroSouls",
+			"initialSummonUpgraded" : {
+				"type" : "BATTLE_EVENT_TRIGGER",
+				"subtype" : "rcInitialSummon",
 				"val" : 1,
-				"addInfo" : 0,
-				"limiters" : [
-					[
-						"noneOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-							"bonusSubtype" : "soulExtracted"
-						}
-					],
-					[
-						"allOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "ABILITY_ENCHANT"
-						}
-					]
-				]
-			},
-
-			//zeby zatrzymac wiezyczki/katapulte przed przyzwaniem duszka
-			"stopSiegeMachines" : {
-				"type" : "BATTLE_EVENT_TRIGGER",
-				"subtype" : "enchanted",
 				"addInfo" : {
-					"spell" : "siegeLimiter1"
+					"creature" : "reworked-commanders:necromancySoul1",
+					"countMode" : "one",
+					"enemyMoralePenalty" : 1
 				},
-				"propagator" : "BATTLE_WIDE",
-				//				"addInfo" : 0,
 				"limiters" : [
-					[
-						"noneOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-							"bonusSubtype" : "siegeLimiterOff"
-						}
-					],
-					[
-						"anyOf",
-						{
-							"type" : "CREATURE_TYPE_LIMITER",
-							"creature" : "catapult",
-							"includeUpgrades" : true
-						},
-						{
-							"type" : "CREATURE_TYPE_LIMITER",
-							"creature" : "arrowTower",
-							"includeUpgrades" : true
-						}
-					]
-				]
-			},
-
-			//zeby machina zostala przyzwana na samym poczatku walki - i, WAZNE, zeby bonus utrzymal sie do nastepnej tury, dlatego potrzebny jest inny limiter
-			"firstTurnSummon" : {
-				"type" : "BATTLE_EVENT_TRIGGER",
-				"subtype" : "enchanted",
-				"addInfo" : {
-					"spell" : "soulPriority"
-				},
-				//				"addInfo" : 0,
-				"limiters" : [
-					[
-						"noneOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-							"bonusSubtype" : "soulExtracted"
-						}
-					],
-					[
-						"allOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "ABILITY_ENCHANT"
-						}
-					]
-				]
-			},
-
-			//only 1 curse summoned
-			"spellpowerLimit2" : {
-				"type" : "CREATURE_SPELL_POWER",
-				"val" : 100,
-				//"updater" : "TIMES_HERO_LEVEL",
-				"valueType" : "AT_LEAST",
-				"limiters" : [
-					[
-						"noneOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-							"bonusSubtype" : "soulExtracted"
-						}
-					],
-					[
-						"allOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "ABILITY_ENCHANT"
-						}
-					]
+					"allOf",
+					{
+						"type" : "HAS_ANOTHER_BONUS_LIMITER",
+						"bonusType" : "ABILITY_ENCHANT"
+					}
 				]
 			}
 		}

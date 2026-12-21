@@ -6,14 +6,17 @@
 		"school" : {
 			"air" : false,
 			"earth" : false,
-			"fire" : false,
+			"fire" : true,
 			"water" : false
 		},
 		"level" : 1,
 		"power" : 1,
 		"defaultGainChance" : 0,
-		"gainChance" : {},
-		"counters" : {},
+		"gainChance" : {
+		},
+		"counters" : {
+			"bless" : true
+		},
 		"graphics" : {
 			"iconEffect" : "spells/TotCurs.bmp"
 		},
@@ -27,60 +30,43 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Totem's Anger}\r\n\r\nTotem has been angered and curse all the aggressors.",
+				"description" : "{Totem's Anger}\n\nWhen attacked, the Totem causes its Shaman to cast an expert-strength Curse on all eligible enemies.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
-				"range" : "0",
+				"range" : "X",
 				"targetModifier" : {
-					"smart" : false
+					"smart" : true
 				},
 				"battleEffects" : {
-					"timed" : {
+					"curse" : {
 						"type" : "core:timed",
 						"bonus" : {
-							"curseEffect" : {
-								//						"addInfo" : 0,
-								"val" : 0,
+							"alwaysMinimumDamage" : {
+								"val" : 1,
 								"type" : "ALWAYS_MINIMUM_DAMAGE",
 								"valueType" : "AT_LEAST",
-								"propagator" : "BATTLE_WIDE",
-
-								//klatwa powinna działać tylko wtedy, kiedy został nalozony bonus widoczny w limiterze
-								"limiters" : [
-									//"allOf",  rzekomo opcjonalny
-									[
-										{
-											"type" : "HAS_ANOTHER_BONUS_LIMITER",
-											"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-											"bonusSubtype" : "totemsCurseTrigger"
-										}
-									],
-									[
-										"noneOf",
-										{
-											"type" : "CREATURE_TYPE_LIMITER",
-											"creature" : "gnollShaman",
-											"includeUpgrades" : true
-										}
-									]
-								]
+								"duration" : "N_TURNS"
 							}
 						}
 					}
 				}
 			},
-			"none" : {},
-			"basic" : {},
-			"advanced" : {},
-			"expert" : {}
+			"none" : {
+			},
+			"basic" : {
+			},
+			"advanced" : {
+			},
+			"expert" : {
+			}
 		},
 		"targetCondition" : {
-			"allOf" : {},
-			"noneOf" : {},
-			"anyOf" : {
-				"reworked-commanders:creature.shamanTotem1" : "absolute",
-				"reworked-commanders:creature.shamanTotem2" : "absolute"
+			"noneOf" : {
+				"core:creature.firstAidTent" : "absolute",
+				"core:creature.ammoCart" : "absolute",
+				"core:creature.catapult" : "absolute",
+				"bonus.UNDEAD" : "absolute"
 			}
 		},
 		"flags" : {

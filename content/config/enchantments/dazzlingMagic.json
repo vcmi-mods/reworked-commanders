@@ -51,26 +51,18 @@
 				"targetModifier" : {
 					"smart" : false
 				},
-				"description" : "Dazzled units have 50% to miss their any attack",
+				"description" : "Dazzled creatures have a 50% chance to deal no damage with each physical attack for the rest of the battle.",
 
 				"battleEffects" : {
-					"heal" : {
-						"ignoreImmunity" : true,
-						"type" : "core:heal",
-						"healLevel" : "heal",
-						"healPower" : "permanent",
-						"optional" : true
-					},
-
 					"summonOnce" : {
 						"type" : "core:timed",
 						"bonus" : {
 							"dazzleEffect" : {
-								"type" : "SPELL_BEFORE_ATTACK",
-								"val" : 50,
-								"subtype" : "dazzleEffect",
-								"duration" : "ONE_BATTLE"
-							},
+                                "type" : "BATTLE_EVENT_TRIGGER",
+                                "val" : 50,
+                                "subtype" : "rcDazzleMiss",
+                                "duration" : "ONE_BATTLE"
+                            },
 
 							"razzleDazzleTargets" : {
 								"type" : "MORE_DAMAGE_FROM_SPELL",

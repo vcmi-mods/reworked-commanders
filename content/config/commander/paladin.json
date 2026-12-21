@@ -21,7 +21,7 @@
 		"graphics" : {
 			"animation" : "battle/commander/sunseeker1.def",
 			"iconSmall" : "iconsSmall/solaireS.bmp",
-			"iconLarge" : "iconsBig/solaireIcoB.bmp",
+			"iconLarge" : "iconsBig/solaireIcoB.png",
 			"timeBetweenFidgets" : 1,
 			"animationTime" : {
 				"walk" : 1.0,
@@ -69,7 +69,7 @@
 		"growth" : 1,
 		"hitPoints" : 50,
 		"speed" : 5,
-		"shots" : 0,
+		"shots" : 2,
 		"sound" : {
 			"attack" : "PLDNATTK.wav",
 			"defend" : "PLDNDFND.wav",
@@ -79,6 +79,7 @@
 			"wince" : "PLDNWNCE.wav"
 		},
 		"abilities" : {
+			"rcManualProgression" : {"type": "RC_MANUAL_PROGRESSION"},
 			"noDefaultAbilityEnchant" : {
 				"type" : "NO_DEFAULT_ABILITY_ENCHANT"
 			},
@@ -97,14 +98,7 @@
 			"halved shots" : {
 				"type" : "SHOTS",
 				"val" : -50,
-				"valueType" : "PERCENT_TO_ALL",
-				"limiters" : [
-					"noneOf",
-					{
-						"type" : "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType" : "SHOOTING_ENCHANT"
-					}
-				]
+				"valueType" : "PERCENT_TO_BASE"
 			},
 
 			"bannerOfLight" : {
@@ -155,7 +149,8 @@
 				"targetSourceType" : "SECONDARY_SKILL",
 				"type" : "HERO_EXPERIENCE_GAIN_PERCENT",
 				"val" : 5,
-				"valueType" : "PERCENT_TO_BASE",
+				"valueType" : "PERCENT_TO_TARGET_TYPE",
+				"targetSourceID" : "core:learning",
 				"propagator" : "HERO",
 				"updater" : "TIMES_HERO_LEVEL"
 			},
@@ -202,11 +197,12 @@
 			//przyzwanie doswiadczenia
 			"soulExtractorGuards" : {
 				"type" : "BATTLE_EVENT_TRIGGER",
-				"subtype" : "summonGuardians",
+				"subtype" : "rcInitialSummon",
 				"addInfo" : {
-					"creature" : "creature.expSoul1"
+					"creature" : "reworked-commanders:expSoul1",
+					"countMode" : "three"
 				},
-				"val" : 100,
+				"val" : 1,
 				//					  "addInfo" : 0,
 				"limiters" : [
 					{
