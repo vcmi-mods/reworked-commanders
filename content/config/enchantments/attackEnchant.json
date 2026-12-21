@@ -21,7 +21,7 @@
 		"sounds" : {},
 		"levels" : {
 			"base" : {
-				"description" : "{Attack Enchantment}\r\n\r\nCommander's melee attacks have additional effects (default is maximum damage in melee).",
+				"description" : "{Attack Enchantment}\n\nGrandmaster Attack + Damage. Melee effects depend on the Commander:\nAstral Spirit and Shaman: Dragon Breath (the second hex can hit allies).\nSun Seeker and Soul Eater: one additional melee strike.\nAll others: maximum damage in melee.\n\nRanged attacks are not affected.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -37,6 +37,7 @@
 								"val" : 0,
 								"type" : "ALWAYS_MAXIMUM_DAMAGE",
 								"valueType" : "AT_LEAST",
+								"effectRange" : "ONLY_MELEE_FIGHT",
 								"limiters" : [
 									"noneOf",
 									{
@@ -51,7 +52,7 @@
 								"val" : 1,
 								"effectRange" : "ONLY_MELEE_FIGHT",
 								"limiters" : [
-									"allOf",
+									"anyOf",
 									{
 										"type" : "CREATURE_TYPE_LIMITER",
 										"creature" : "soulEater",

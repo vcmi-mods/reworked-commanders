@@ -59,7 +59,7 @@
 		"growth" : 1,
 		"hitPoints" : 50,
 		"speed" : 5,
-		"shots" : 0,
+		"shots" : 2,
 		"sound" : {
 			"attack" : "AMAGATTK.wav",
 			"defend" : "GNOLDFND.wav",
@@ -87,94 +87,7 @@
 			"halved shots" : {
 				"type" : "SHOTS",
 				"val" : -50,
-				"valueType" : "PERCENT_TO_ALL",
-				"limiters" : [
-					"noneOf",
-					{
-						"type" : "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType" : "SHOOTING_ENCHANT"
-					}
-				]
-			},
-
-			//przyzwanie machiny
-			"totemSummoner" : {
-				"type" : "ENCHANTER",
-				"subtype" : "summonTotem",
-				"val" : 0,
-				"addInfo" : 0,
-				"limiters" : [
-					[
-						"noneOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-							"bonusSubtype" : "machinePriority"
-						},
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "ABILITY_ENCHANT"
-						}
-					]
-				]
-			},
-
-			//silniejsze przyzwanie machiny
-			"totemSummoner2" : {
-				"type" : "ENCHANTER",
-				"subtype" : "summonTotem",
-				"val" : 3,
-				"addInfo" : 0,
-				"limiters" : [
-					[
-						"noneOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-							"bonusSubtype" : "machinePriority"
-						}
-					],
-					[
-						"allOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "ABILITY_ENCHANT"
-						}
-					]
-				]
-			},
-
-			//zeby machina zostala przyzwana na samym poczatku walki
-			"firstTurnSummon" : {
-				"type" : "BATTLE_EVENT_TRIGGER",
-				"subtype" : "enchanted",
-				"addInfo" : {
-					"spell" : "machinePriority"
-				},
-				//				"addInfo" : 0,
-				"limiters" : [
-					"noneOf",
-					{
-						"type" : "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-						"bonusSubtype" : "machinePriority"
-					}
-				]
-			},
-
-			//moc rzucania ograniczona do 1, zeby przyzwac tylko jedna machine
-			"spellpowerLimit" : {
-				"type" : "CREATURE_SPELL_POWER",
-				"val" : 100,
-				"valueType" : "AT_MOST",
-				"limiters" : [
-					"noneOf",
-					{
-						"type" : "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-						"bonusSubtype" : "machinePriority"
-					}
-				]
+				"valueType" : "PERCENT_TO_BASE"
 			},
 			"magicResistance" : {
 				"type" : "SPELL_DAMAGE_REDUCTION",
@@ -191,34 +104,6 @@
 				"val" : 100
 			},
 
-			//sprawia ze przeciwnik po zaatakowaniu totem, aktywuje na nim klatwe
-			"retaliativeCurse" : {
-				"type" : "SPELL_AFTER_ATTACK",
-				"subtype" : "totemsCurseTrigger",
-				"val" : 100,
-				"addInfo" : [
-					0,
-					2
-				],
-				"propagator" : "BATTLE_WIDE",
-				"propagationUpdater" : "BONUS_OWNER_UPDATER",
-				"limiters" : [
-					"OPPOSITE_SIDE"
-				]
-			},
-
-			//naklada efekt na jednostki wroga, ktory wskazuje jednostki bedace pod wplywem klatwy, kiedy zostanie "aktywowany" (zaatakowany) totem
-			"totemsCurseTargets" : {
-				"val" : 100,
-				"type" : "MORE_DAMAGE_FROM_SPELL",
-				"subtype" : "totemsCurseTrigger",
-				"propagator" : "BATTLE_WIDE",
-				"propagationUpdater" : "BONUS_OWNER_UPDATER",
-				"limiters" : [
-					"OPPOSITE_SIDE"
-				]
-			},
-
 			"noAttacking" : {
 				"type" : "BATTLE_EVENT_TRIGGER",
 				"val" : 1,
@@ -232,7 +117,7 @@
 			"canCast" : {
 				"type" : "SPELLCASTER",
 				"subtype" : "haste",
-				"val" : 3,
+				"val" : 2,
 				"limiters" : [
 					"noneOf",
 					{
@@ -244,7 +129,7 @@
 			"canCast+" : {
 				"type" : "SPELLCASTER",
 				"subtype" : "windOfAgitation",
-				"val" : 3,
+				"val" : 2,
 				"limiters" : [
 					"allOf",
 					{
@@ -252,46 +137,6 @@
 						"bonusType" : "SPELL_ENCHANT"
 					}
 				]
-			},
-
-			//zeby zatrzymac wiezyczki/katapulte przed przyzwaniem duszka
-			"stopSiegeMachines" : {
-				"type" : "BATTLE_EVENT_TRIGGER",
-				"subtype" : "enchanted",
-				"addInfo" : {
-					"spell" : "siegeLimiter1"
-				},
-				"propagator" : "BATTLE_WIDE",
-				//							"addInfo" : 0,
-				"limiters" : [
-					[
-						"noneOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-							"bonusSubtype" : "siegeLimiterOff"
-						}
-					],
-					[
-						"anyOf",
-						{
-							"type" : "CREATURE_TYPE_LIMITER",
-							"creature" : "catapult",
-							"includeUpgrades" : true
-						},
-						{
-							"type" : "CREATURE_TYPE_LIMITER",
-							"creature" : "arrowTower",
-							"includeUpgrades" : true
-						}
-					]
-				]
-			},
-			"siegeMachinesTargets" : {
-				"type" : "MORE_DAMAGE_FROM_SPELL",
-				"subtype" : "siegeLimiter1",
-				"propagator" : "BATTLE_WIDE",
-				"val" : 100
 			},
 
 			"aoeShots" : {
@@ -315,6 +160,42 @@
 					{
 						"type" : "HAS_ANOTHER_BONUS_LIMITER",
 						"bonusType" : "SHOOTING_ENCHANT"
+					}
+				]
+			},
+			"rcManualProgression" : {
+				"type" : "RC_MANUAL_PROGRESSION"
+			},
+			"initialSummonBase" : {
+				"type" : "BATTLE_EVENT_TRIGGER",
+				"subtype" : "rcInitialSummon",
+				"val" : 1,
+				"addInfo" : {
+					"creature" : "reworked-commanders:shamanTotem1",
+					"countMode" : "one"
+				},
+				"limiters" : [
+					"noneOf",
+					{
+						"type" : "HAS_ANOTHER_BONUS_LIMITER",
+						"bonusType" : "ABILITY_ENCHANT"
+					}
+				]
+			},
+			"initialSummonUpgraded" : {
+				"type" : "BATTLE_EVENT_TRIGGER",
+				"subtype" : "rcInitialSummon",
+				"val" : 1,
+				"addInfo" : {
+					"creature" : "reworked-commanders:shamanTotem2",
+					"countMode" : "one",
+					"initialFortune" : true
+				},
+				"limiters" : [
+					"allOf",
+					{
+						"type" : "HAS_ANOTHER_BONUS_LIMITER",
+						"bonusType" : "ABILITY_ENCHANT"
 					}
 				]
 			}

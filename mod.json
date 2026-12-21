@@ -2,14 +2,17 @@
 	"name" : "Reworked Commanders",
 	"description" : "Reworked commanders for original factions. Loosely based on abilities and design of WoG commanders.",
 
-	"version" : "1.30",
-	"author" : "Concept and most Commanders' graphics - WoG Team; New Commanders Mod - Avatar support and MinosKing; Werewolf def - MDT; Orange Orc def - HotA Team; Idea and implemetation - Andruids; Sunseeker def - Andruids, based on Kuririn's Crusader; Totem def - Andruids, based on Rettosukero's Wendigo.",
+	"version" : "1.31",
+	"author" : "Concept and most Commanders' graphics - WoG Team; New Commanders Mod - Avatar support and MinosKing; Werewolf def - MDT; Orange Orc def - HotA Team; Idea and implementation - Andruids; Sunseeker def - Andruids, based on Kuririn's Crusader; Totem def - Andruids, based on Rettosukero's Wendigo.",
 	"contact" : "",
 	"modType" : "Creatures",
 	"compatibility" : {
 		"min" : "1.8.0"
 	},
 	"changelog" : {
+		"1.31" : [
+			"Continued migration to VCMI 1.8."
+		],
 		"1.30" : [
 			"VCMI 1.8 JSON migration: Updated bonus value types: INDEPENDENT_MAX -> AT_LEAST, INDEPENDENT_MIN -> AT_MOST."
 		],
@@ -80,7 +83,7 @@
 	},
 	"creatures" : [
 		"config/commander/astralSpirit.json",
-		"config/commander/warmonger",
+		"config/commander/warmonger.json",
 		"config/commander/soulEater.json",
 		"config/commander/hierophant.json",
 		"config/commander/gnollShaman.json",
@@ -108,12 +111,190 @@
 		"config/enchantments/shootingEnchant.json",
 		"config/enchantments/speedEnchant.json",
 		"config/enchantments/preemptiveEnchant.json",
-		"config/enchantments/commanderSummons.json",
+		"config/enchantments/commandersummons.json",
 		"config/enchantments/totemMagic.json",
 		"config/enchantments/soulsMagic.json",
 		"config/enchantments/newCommMagic.json",
 		"config/enchantments/dazzlingMagic.json"
 	],
+	"scripts" : {
+		"core:damageCalculator" : {
+			"patches" : {
+				"appendItems" : [
+					"damage/rcDazzleMiss"
+				]
+			}
+		},
+		"rcCommanderDeathStare" : {
+			"implements" : "battleEvent",
+			"script" : "battleEvent/rcCommanderDeathStare",
+			"patches" : [],
+			"priority" : 100,
+			"description" : "",
+			"schema" : {
+				"properties" : {
+					"situation" : {
+						"type" : "string",
+						"enum" : [
+							"commander"
+						]
+					}
+				},
+				"additionalProperties" : false
+			}
+		},
+		"rcDazzleMiss" : {
+			"implements" : "battleEvent",
+			"script" : "battleEvent/rcDazzleMiss",
+			"patches" : [],
+			"priority" : -100,
+			"description" : "",
+			"schema" : {
+				"properties" : {},
+				"additionalProperties" : false
+			}
+		},
+		"rcChaosFlame" : {
+			"implements" : "battleEvent",
+			"script" : "battleEvent/rcChaosFlame",
+			"patches" : [],
+			"priority" : 10,
+			"description" : "{Chaos Flame} Brute's ranged hits surround the target with Fire Wall obstacles on available hexes for 2 turns.",
+			"schema" : {
+				"properties" : {},
+				"additionalProperties" : false
+			}
+		},
+		"rcPacifistAfterKill" : {
+			"implements" : "battleEvent",
+			"script" : "battleEvent/rcPacifistAfterKill",
+			"patches" : [],
+			"priority" : 10,
+			"description" : "{Pacifist} If the primary ranged target dies, nearby enemies may still be pacified (50% chance).",
+			"schema" : {
+				"properties" : {},
+				"additionalProperties" : false
+			}
+		},
+		"rcLightningSpear" : {
+			"implements" : "battleEvent",
+			"script" : "battleEvent/rcLightningSpear",
+			"patches" : [],
+			"priority" : 10,
+			"description" : "{Lightning Spear} Ranged hits jump to two further enemy stacks for 50% and 25% of the first hit's damage.",
+			"schema" : {
+				"properties" : {},
+				"additionalProperties" : false
+			}
+		},
+		"rcUndeadHeal" : {
+			"implements" : "spellEffect",
+			"script" : "spells/rcUndeadHeal",
+			"patches" : [],
+			"schema" : {
+				"properties" : {
+					"type" : {},
+					"indirect" : {},
+					"optional" : {},
+					"healLevel" : {
+						"type" : "string"
+					},
+					"healPower" : {
+						"type" : "string"
+					},
+					"healAmount" : {
+						"type" : "number"
+					},
+					"minFullUnits" : {
+						"type" : "number"
+					}
+				},
+				"additionalProperties" : false
+			}
+		},
+		"rcSunRayDazzle" : {
+			"implements" : "battleEvent",
+			"script" : "battleEvent/rcSunRayDazzle",
+			"patches" : [],
+			"priority" : 0,
+			"description" : "{Sun Ray Dazzle} Dazzles at most one eligible enemy stack per battle.",
+			"schema" : {
+				"properties" : {},
+				"additionalProperties" : false
+			}
+		},
+		"rcLycanTransmutation" : {
+			"implements" : "battleEvent",
+			"script" : "battleEvent/rcLycanTransmutation",
+			"patches" : [],
+			"priority" : 300,
+			"description" : "{Lycan Curse}\nAfter an attack, transforms one living enemy stack of levels 1-6 into Lycanthropes preserving its creature count. Surviving Lycanthropes replace the original stack after battle.",
+			"schema" : {
+				"properties" : {
+					"creature" : {
+						"type" : "string",
+						"entity" : "creature"
+					},
+					"transmuteBy" : {
+						"type" : "string",
+						"enum" : [
+							"count",
+							"health"
+						]
+					}
+				},
+				"additionalProperties" : false
+			}
+		},
+		"rcInitialSummon" : {
+			"implements" : "battleEvent",
+			"script" : "battleEvent/commanderInitialSummon",
+			"patches" : [],
+			"priority" : 0,
+			"description" : "",
+			"schema" : {
+				"required" : [
+					"creature",
+					"countMode"
+				],
+				"properties" : {
+					"creature" : {
+						"type" : "string",
+						"entity" : "creature"
+					},
+					"countMode" : {
+						"type" : "string",
+						"enum" : [
+							"one",
+							"three",
+							"level",
+							"quarterPlusOne"
+						]
+					},
+					"initialFortune" : {
+						"type" : "boolean"
+					},
+					"enemyMoralePenalty" : {
+						"type" : "integer",
+						"minimum" : 0,
+						"maximum" : 5
+					}
+				},
+				"additionalProperties" : false
+			}
+		},
+		"rcTotemAnger" : {
+			"implements" : "battleEvent",
+			"script" : "battleEvent/rcTotemAnger",
+			"patches" : [],
+			"priority" : 10,
+			"description" : "{Totem's Anger} When attacked by an enemy, the Totem's Shaman curses eligible enemy units.",
+			"schema" : {
+				"properties" : {},
+				"additionalProperties" : false
+			}
+		}
+	},
 	"conflicts" : [
 		"wake-of-gods.commanders"
 	]

@@ -59,7 +59,7 @@
 		"growth" : 1,
 		"hitPoints" : 50,
 		"speed" : 5,
-		"shots" : 0,
+		"shots" : 2,
 		"sound" : {
 			"attack" : "DRUDATTK.wav",
 			"defend" : "DRUDDFND.wav",
@@ -84,96 +84,7 @@
 			"halved shots" : {
 				"type" : "SHOTS",
 				"val" : -50,
-				"valueType" : "PERCENT_TO_ALL",
-				"limiters" : [
-					"noneOf",
-					{
-						"type" : "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType" : "SHOOTING_ENCHANT"
-					}
-				]
-			},
-
-			//przyzwanie machiny
-			"tentSummoner" : {
-				"type" : "ENCHANTER",
-				"val" : 0,
-				"subtype" : "summonTent",
-				"addInfo" : 0,
-				"limiters" : [
-					[
-						"noneOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-							"bonusSubtype" : "machinePriority"
-						},
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "ABILITY_ENCHANT"
-						}
-					]
-				]
-			},
-
-			//silniejsze przyzwanie machiny
-			"tentSummoner2" : {
-				"type" : "ENCHANTER",
-				"val" : 3,
-				"subtype" : "summonTent",
-				"addInfo" : 0,
-				"limiters" : [
-					[
-						"noneOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-							"bonusSubtype" : "machinePriority"
-						}
-					],
-					[
-						"allOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "ABILITY_ENCHANT"
-						}
-					]
-				]
-			},
-
-			//zeby machina zostala przyzwana na samym poczatku walki - i, WAZNE, zeby bonus utrzymal sie do nastepnej tury, dlatego potrzebny jest inny limiter
-			"firstTurnSummon" : {
-				"type" : "BATTLE_EVENT_TRIGGER",
-				"subtype" : "enchanted",
-				"addInfo" : {
-					"spell" : "machinePriority"
-				},
-				//				"addInfo" : 0,
-				"limiters" : [
-					"noneOf",
-					{
-						"type" : "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-						"bonusSubtype" : "machinePriority"
-					}
-				]
-			},
-
-			//moc rzucania ustawiona na poziom bohatera, zeby przyzwac tyle machin
-			"spellpowerLimit" : {
-				"type" : "CREATURE_SPELL_POWER",
-				"val" : 100,
-				"propagator" : "HERO",
-				"updater" : "TIMES_HERO_LEVEL",
-				"valueType" : "AT_LEAST",
-				"limiters" : [
-					"noneOf",
-					{
-						"type" : "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-						"bonusSubtype" : "machinePriority"
-					}
-				]
+				"valueType" : "PERCENT_TO_BASE"
 			},
 
 			"spellpower" : {
@@ -201,7 +112,7 @@
 			"canCast" : {
 				"type" : "SPELLCASTER",
 				"subtype" : "bless",
-				"val" : 3,
+				"val" : 2,
 				"limiters" : [
 					"noneOf",
 					{
@@ -213,7 +124,7 @@
 			"canCast+" : {
 				"type" : "SPELLCASTER",
 				"subtype" : "naturesEmbrace",
-				"val" : 3,
+				"val" : 2,
 				"limiters" : [
 					"allOf",
 					{
@@ -246,44 +157,40 @@
 					}
 				]
 			},
-			//zeby zatrzymac wiezyczki/katapulte przed przyzwaniem duszka
-			"stopSiegeMachines" : {
+			"rcManualProgression" : {
+				"type" : "RC_MANUAL_PROGRESSION"
+			},
+			"initialSummonBase" : {
 				"type" : "BATTLE_EVENT_TRIGGER",
-				"subtype" : "enchanted",
+				"subtype" : "rcInitialSummon",
+				"val" : 1,
 				"addInfo" : {
-					"spell" : "siegeLimiter1"
+					"creature" : "reworked-commanders:hierophantTent1",
+					"countMode" : "level"
 				},
-				"propagator" : "BATTLE_WIDE",
-				//							"addInfo" : 0,
 				"limiters" : [
-					[
-						"noneOf",
-						{
-							"type" : "HAS_ANOTHER_BONUS_LIMITER",
-							"bonusType" : "MORE_DAMAGE_FROM_SPELL",
-							"bonusSubtype" : "siegeLimiterOff"
-						}
-					],
-					[
-						"anyOf",
-						{
-							"type" : "CREATURE_TYPE_LIMITER",
-							"creature" : "catapult",
-							"includeUpgrades" : true
-						},
-						{
-							"type" : "CREATURE_TYPE_LIMITER",
-							"creature" : "arrowTower",
-							"includeUpgrades" : true
-						}
-					]
+					"noneOf",
+					{
+						"type" : "HAS_ANOTHER_BONUS_LIMITER",
+						"bonusType" : "ABILITY_ENCHANT"
+					}
 				]
 			},
-			"siegeMachinesTargets" : {
-				"type" : "MORE_DAMAGE_FROM_SPELL",
-				"subtype" : "siegeLimiter1",
-				"propagator" : "BATTLE_WIDE",
-				"val" : 100
+			"initialSummonUpgraded" : {
+				"type" : "BATTLE_EVENT_TRIGGER",
+				"subtype" : "rcInitialSummon",
+				"val" : 1,
+				"addInfo" : {
+					"creature" : "reworked-commanders:hierophantTent2",
+					"countMode" : "level"
+				},
+				"limiters" : [
+					"allOf",
+					{
+						"type" : "HAS_ANOTHER_BONUS_LIMITER",
+						"bonusType" : "ABILITY_ENCHANT"
+					}
+				]
 			}
 		}
 	}

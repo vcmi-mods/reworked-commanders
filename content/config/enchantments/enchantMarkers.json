@@ -1,4 +1,8 @@
 {
+	// Only original Reworked Commanders use manual-exact progression from base 50 HP and 8-16 damage.
+	"RC_MANUAL_PROGRESSION" : { "hidden" : true },
+	"RC_DAZZLE_MISS" : { "hidden" : true },
+	"RC_SUN_RAY_DAZZLE_USED" : { "hidden" : true },
 	// Granted together with the commander enchantment of the same name, so abilities can check for it with HAS_ANOTHER_BONUS_LIMITER
 	"ABILITY_ENCHANT" : {
 		"hidden" : true

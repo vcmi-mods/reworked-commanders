@@ -66,14 +66,18 @@
 							"chosenOfWar" : {
 								"type" : "ADDITIONAL_ATTACK",
 								"val" : 1,
+								"stacking" : "rcWarmongerBallistaDoubleShot",
 								"effectRange" : "ONLY_DISTANCE_FIGHT",
 								"propagator" : "HERO",
 								"limiters" : [
-									"allOf",
+									"anyOf",
 									{
 										"type" : "CREATURE_TYPE_LIMITER",
-										"creature" : "ogreBallista1",
-										"includeUpgrades" : true
+										"creature" : "ogreBallista1"
+									},
+									{
+										"type" : "CREATURE_TYPE_LIMITER",
+										"creature" : "ogreBallista2"
 									}
 								]
 							}
@@ -119,7 +123,7 @@
 		"sounds" : {},
 		"levels" : {
 			"base" : {
-				"description" : "{Lightning Spear}\r\n\r\nCommander's shots are imbued with lightning.",
+				"description" : "{Lightning Spear}\r\n\r\nA ranged hit chains to two additional enemy stacks, dealing 50% and 25% of the first hit's damage.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -132,9 +136,9 @@
 						"type" : "core:timed",
 						"bonus" : {
 							"lightningShots" : {
-								"type" : "SPELL_LIKE_ATTACK",
-								"val" : 1,
-								"subtype" : "lightningSpear"
+								"type" : "BATTLE_EVENT_TRIGGER",
+								"val" : 50,
+								"subtype" : "rcLightningSpear"
 							}
 						}
 					}
@@ -254,7 +258,7 @@
 		},
 		"levels" : {
 			"base" : {
-				"description" : "{Chaos Flame}\r\n\r\nCommander's shots are imbued with chaos flame.",
+				"description" : "{Chaos Flame}\r\n\r\nBrute's ranged hits surround the target with Fire Wall obstacles on free nearby hexes for 2 turns.",
 				"cost" : 0,
 				"power" : 1,
 				//				"aiValue": 0,
@@ -262,37 +266,7 @@
 				"targetModifier" : {
 					"clearAffected" : false
 				},
-				"battleEffects" : {
-					"obstacle1" : {
-						"type" : "core:obstacle",
-						"hidden" : false,
-						"passable" : true,
-						"trap" : false,
-						"patchCount" : 1,
-						"turnsRemaining" : 2,
-						"attacker" : {
-							"shape" : [
-								[
-									""
-								]
-							],
-							//"range" : [["BL"], ["BR"], ["L"], ["R"], ["TL"], ["TR"]],
-							"range" : [
-								[
-									""
-								]
-							],
-							"animation" : "C07SPF61",
-							"appearAnimation" : "C07SPF60"
-						}
-					},
-
-					"damage" : {
-						"type" : "core:damage",
-						"optional" : false,
-						"indirect" : true
-					}
-				}
+				"battleEffects" : {}
 			},
 			"none" : {},
 			"basic" : {},
@@ -433,7 +407,7 @@
 		},
 		"flags" : {
 			"damage" : true,
-			"indifferent" : true,
+			"negative" : true,
 			"special" : true
 		}
 	}
