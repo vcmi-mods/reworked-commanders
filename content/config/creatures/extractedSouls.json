@@ -60,7 +60,6 @@
 				"val" : 100
 			},
 
-
 			"attackOff" : {
 				"type" : "ADDITIONAL_ATTACK",
 				"propagator" : "BATTLE_WIDE",

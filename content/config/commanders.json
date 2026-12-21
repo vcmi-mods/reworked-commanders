@@ -11,35 +11,87 @@
 	// Other mods' Commanders keep the legacy flat level-up grants.
 	"bonusPerLevel" : [
 		{
-			"type" : "STACK_HEALTH", "val" : 40,
+			"type" : "STACK_HEALTH",
+			"val" : 40,
 			"valueType" : "PERCENT_TO_ALL",
-			"limiters" : ["allOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+			"limiters" : [
+				"allOf",
+				{
+					"type" : "HAS_ANOTHER_BONUS_LIMITER",
+					"bonusType" : "RC_MANUAL_PROGRESSION"
+				}
+			]
 		},
 		{
-			"type" : "CREATURE_DAMAGE", "subtype" : "creatureDamageBoth", "val" : 25,
+			"type" : "CREATURE_DAMAGE",
+			"subtype" : "creatureDamageBoth",
+			"val" : 25,
 			"valueType" : "PERCENT_TO_ALL",
-			"limiters" : ["allOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+			"limiters" : [
+				"allOf",
+				{
+					"type" : "HAS_ANOTHER_BONUS_LIMITER",
+					"bonusType" : "RC_MANUAL_PROGRESSION"
+				}
+			]
 		},
 		{
-			"type" : "STACK_HEALTH", "val" : 20,
-			"limiters" : ["noneOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+			"type" : "STACK_HEALTH",
+			"val" : 20,
+			"limiters" : [
+				"noneOf",
+				{
+					"type" : "HAS_ANOTHER_BONUS_LIMITER",
+					"bonusType" : "RC_MANUAL_PROGRESSION"
+				}
+			]
 		},
 		{
-			"type" : "CREATURE_DAMAGE", "subtype" : "creatureDamageMin", "val" : 2,
-			"limiters" : ["noneOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+			"type" : "CREATURE_DAMAGE",
+			"subtype" : "creatureDamageMin",
+			"val" : 2,
+			"limiters" : [
+				"noneOf",
+				{
+					"type" : "HAS_ANOTHER_BONUS_LIMITER",
+					"bonusType" : "RC_MANUAL_PROGRESSION"
+				}
+			]
 		},
 		{
-			"type" : "CREATURE_DAMAGE", "subtype" : "creatureDamageMax", "val" : 4,
-			"limiters" : ["noneOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+			"type" : "CREATURE_DAMAGE",
+			"subtype" : "creatureDamageMax",
+			"val" : 4,
+			"limiters" : [
+				"noneOf",
+				{
+					"type" : "HAS_ANOTHER_BONUS_LIMITER",
+					"bonusType" : "RC_MANUAL_PROGRESSION"
+				}
+			]
 		},
 		{
-			"type" : "SHOTS", "val" : 1,
+			"type" : "SHOTS",
+			"val" : 1,
 			"valueType" : "BASE_NUMBER",
-			"limiters" : ["allOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+			"limiters" : [
+				"allOf",
+				{
+					"type" : "HAS_ANOTHER_BONUS_LIMITER",
+					"bonusType" : "RC_MANUAL_PROGRESSION"
+				}
+			]
 		},
 		{
-			"type" : "SHOTS", "val" : 1,
-			"limiters" : ["noneOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
+			"type" : "SHOTS",
+			"val" : 1,
+			"limiters" : [
+				"noneOf",
+				{
+					"type" : "HAS_ANOTHER_BONUS_LIMITER",
+					"bonusType" : "RC_MANUAL_PROGRESSION"
+				}
+			]
 		}
 	],
 
@@ -187,11 +239,17 @@
 		//attack + speed
 		{
 			"ability" : [
-                // Preserve the original shooting unlock for commanders from other mods.
-                {
-                    "type" : "SHOOTER",
-                    "limiters" : ["noneOf", {"type" : "HAS_ANOTHER_BONUS_LIMITER", "bonusType" : "RC_MANUAL_PROGRESSION"}]
-                },
+				// Preserve the original shooting unlock for commanders from other mods.
+				{
+					"type" : "SHOOTER",
+					"limiters" : [
+						"noneOf",
+						{
+							"type" : "HAS_ANOTHER_BONUS_LIMITER",
+							"bonusType" : "RC_MANUAL_PROGRESSION"
+						}
+					]
+				},
 				{
 					"type" : "BATTLE_EVENT_TRIGGER",
 					"subtype" : "enchanted",

@@ -80,7 +80,9 @@
 			"wince" : "ATSPWNCE.wav"
 		},
 		"abilities" : {
-			"rcManualProgression" : {"type": "RC_MANUAL_PROGRESSION"},
+			"rcManualProgression" : {
+				"type" : "RC_MANUAL_PROGRESSION"
+			},
 			"noDefaultAbilityEnchant" : {
 				"type" : "NO_DEFAULT_ABILITY_ENCHANT"
 			},

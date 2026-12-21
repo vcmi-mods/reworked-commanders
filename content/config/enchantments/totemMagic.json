@@ -12,8 +12,7 @@
 		"level" : 1,
 		"power" : 1,
 		"defaultGainChance" : 0,
-		"gainChance" : {
-		},
+		"gainChance" : {},
 		"counters" : {
 			"bless" : true
 		},
@@ -52,14 +51,10 @@
 					}
 				}
 			},
-			"none" : {
-			},
-			"basic" : {
-			},
-			"advanced" : {
-			},
-			"expert" : {
-			}
+			"none" : {},
+			"basic" : {},
+			"advanced" : {},
+			"expert" : {}
 		},
 		"targetCondition" : {
 			"noneOf" : {

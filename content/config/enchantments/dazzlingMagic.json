@@ -58,11 +58,11 @@
 						"type" : "core:timed",
 						"bonus" : {
 							"dazzleEffect" : {
-                                "type" : "BATTLE_EVENT_TRIGGER",
-                                "val" : 50,
-                                "subtype" : "rcDazzleMiss",
-                                "duration" : "ONE_BATTLE"
-                            },
+								"type" : "BATTLE_EVENT_TRIGGER",
+								"val" : 50,
+								"subtype" : "rcDazzleMiss",
+								"duration" : "ONE_BATTLE"
+							},
 
 							"razzleDazzleTargets" : {
 								"type" : "MORE_DAMAGE_FROM_SPELL",
